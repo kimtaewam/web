@@ -359,8 +359,12 @@ document.addEventListener("DOMContentLoaded", (event) => {
       opacity: 0.72,
       scale: 0.88,
       duration: 0.2,
-      onComplate: () => {
+
+      //축소 애니메이션이 끝나면 실행
+      onComplete: () => {
         stickyBox.style.backgroundImage = `url(${imgUrl})`
+
+        // 끝나면 다시 원레대로 사이즈, 불투명도로 돌아간다
         gsap.to(stickyBox, {
           opacity: 1,
           scale: 1,
@@ -370,7 +374,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
     })
   }
 
-  //처음 화면에 들어오기 전 기본 sticky 이미지를 1번으로 세팅합니다
+  //처음 화면에 들어오기 전 기본 sticky 이미지를 1번으로 세팅합니다.(처음보여줄 이미지를 설정합니다.)
 
   changeBg(`asset/info1.png`)
 
