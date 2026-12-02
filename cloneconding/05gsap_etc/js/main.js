@@ -332,7 +332,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
     })
   })
 
-  // info_section
+  /* info_section */
 
   const stickyBox = document.querySelector('.sticky_box')
   const processCards = gsap.utils.toArray('.info_section .projects_all .card')

@@ -636,28 +636,28 @@ nav {
   pointer-events: none;
 }
 
-.process_number{
+.process_number {
   position: absolute;
   top: 30px;
   right: 34px;
-  color: rgba(242,208,70,0.58);
+  color: rgba(242, 208, 70, 0.58);
   font-family: var(--en-lang2);
-  font-size: clamp(4rem,9vw,8rem);
+  font-size: clamp(4rem, 9vw, 8rem);
   line-height: 1;
 }
 
-.info_section .projects_all h4{
+.info_section .projects_all h4 {
   position: relative;
   max-width: 11ch;
   margin-bottom: 18px;
-  font-size: clamp(2rem,4vw,4rem);
+  font-size: clamp(2rem, 4vw, 4rem);
   line-height: 1;
 }
 
-.info_section .projects_all p{
+.info_section .projects_all p {
   position: relative;
   max-width: 560px;
-  color: rgba(233,238,245,0.76);
+  color: rgba(233, 238, 245, 0.76);
   font-size: 1.04rem;
 }
 
@@ -667,7 +667,7 @@ nav {
   height: 100vh;
   background-color: color-mix(in oklch, #d0c162 88%, transparent);
   background-image:
-    linear-gradient(315deg, rgba(255,255,255,.55), transparent 34%, rgba(255,255,255,.28) 58%, transparent 76%),
+    linear-gradient(315deg, rgba(255, 255, 255, .55), transparent 34%, rgba(255, 255, 255, .28) 58%, transparent 76%),
     conic-gradient(from 315deg at 50% 50%, color-mix(in oklch, #fec086 88%, transparent), color-mix(in oklch, color-mix(in oklch, #fec086 88%, transparent) 35%, white), color-mix(in oklch, #d0c162 88%, transparent), color-mix(in oklch, color-mix(in oklch, #d0c162 88%, transparent) 42%, black), color-mix(in oklch, #fec086 88%, transparent));
   background-blend-mode: screen, normal;
   z-index: 2;
