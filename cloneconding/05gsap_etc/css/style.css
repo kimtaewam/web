@@ -416,7 +416,7 @@ nav {
 }
 
 /* 카드 안쪽 내용만 따로 기울리려고 만든 3D 레이어 */
-.tit_layer{
+.tit_layer {
   transform-style: preserve-3d;
   transition: transform 0.15s linear;
   display: flex;
@@ -425,12 +425,12 @@ nav {
   height: 100%;
 }
 
-.tit_layer>*{
+.tit_layer>* {
   transform: translateZ(30px);
 }
 
-.feature_card h3{
-  margin: clamp(42px,5vw,56px) 0 0;
+.feature_card h3 {
+  margin: clamp(42px, 5vw, 56px) 0 0;
   font-size: 1.2rem;
   display: flex;
   flex-direction: column;
@@ -441,8 +441,8 @@ nav {
   font-weight: 300;
 }
 
-.feature_card h3 strong{
-  font-size: clamp(1.9rem,2.6vw,3rem);
+.feature_card h3 strong {
+  font-size: clamp(1.9rem, 2.6vw, 3rem);
   line-height: 1;
   letter-spacing: -0.55px;
   font-weight: 600;
@@ -454,7 +454,7 @@ nav {
   /* ch 단위는 현재 적용된 숫자0의 너비를 기준으로 하는 상대단위 */
 }
 
-.feature_card h3>span{
+.feature_card h3>span {
   color: var(--accent);
   font-size: 0.94rem;
   font-weight: 600;
@@ -462,65 +462,65 @@ nav {
 }
 
 
-.feature_card h3 strong .word{
+.feature_card h3 strong .word {
   color: #fff;
   font-size: inherit;
   font-weight: inherit;
   text-transform: none;
 }
 
-.project_kicker{
+.project_kicker {
   display: inline;
   width: fit-content;
   margin-bottom: 4px;
   padding: 7px 12px;
-  border: 1px solid rgba(242,208,70,0.35);
+  border: 1px solid rgba(242, 208, 70, 0.35);
   border-radius: 999px;
   color: #fff;
   font-size: 0.78rem;
   font-weight: 300;
   text-transform: uppercase;
-  background: rgba(2,2,2,0.05);
+  background: rgba(2, 2, 2, 0.05);
   backdrop-filter: blur(10px);
 }
 
-.project_body{
+.project_body {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
   min-width: 0;
 }
 
-.mtauto{
+.mtauto {
   margin-top: auto;
-  padding-top: clamp(32px,4vw,48px);
+  padding-top: clamp(32px, 4vw, 48px);
 }
 
-.mtauto p{
+.mtauto p {
   margin: 0;
   color: #fff;
 }
 
-.mtauto p.project_summary{
+.mtauto p.project_summary {
   line-height: 1.35;
   font-size: 0.9rem;
   letter-spacing: 0.15px;
   font-weight: 100;
 }
 
-.mtauto .summary_line{
+.mtauto .summary_line {
   display: block;
 }
 
-.mtauto p.motion_phrase{
+.mtauto p.motion_phrase {
   margin-top: 6px;
   line-height: 1.35;
   max-width: 33ch;
-  color: rgba(255,255,255,0.68);
+  color: rgba(255, 255, 255, 0.68);
   font-size: 0.95rem;
 }
 
-.glass_reflect{
+.glass_reflect {
   position: absolute;
   left: 0;
   top: 0;
@@ -552,4 +552,124 @@ nav {
   font-size: .72rem;
   background: var(--color-white-12, rgba(255, 255, 255, 0.12));
   border-radius: 50px;
+}
+
+/* info_section */
+
+.info_section {
+  padding: 0 5vw;
+  height: auto;
+  z-index: 1;
+  background: linear-gradient(180deg, #6BCAC8 15.38%, #FFBB71 66.35%), linear-gradient(270deg, rgba(125, 197, 184, 0.20) 23.08%, rgba(245, 145, 46, 0.20) 60.58%);
+}
+
+.info_section .wrapper {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 50vh 0;
+}
+
+.info_section .info_tit {
+  width: clamp(300px, 40vw, 500px);
+  min-height: calc(100vh - 120px);
+  position: sticky;
+  top: 96px;
+  align-self: flex-start;
+}
+
+.info_section .info_tit h2 {
+  line-height: 1.1;
+}
+
+.section_lead {
+  min-width: 440px;
+  margin: 20px 0 24px;
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 100;
+}
+
+.sticky_box {
+  width: 100%;
+  height: 42vh;
+  background-size: cover;
+  background-position: center;
+  border-radius: 24px;
+  box-shadow: 0 24px 70px rgba(108, 80, 27, 0.08);
+}
+
+.info_section .projects_all {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20vh;
+}
+
+.info_section .projects_all .card {
+  position: relative;
+  overflow: hidden;
+  background-color: color-mix(in oklch, #d0c162 88%, transparent);
+  background-image:
+    radial-gradient(ellipse at 12% 24%, color-mix(in oklch, color-mix(in oklch, #fec086 88%, transparent) 84%, white) 0 16%, transparent 46%),
+    radial-gradient(ellipse at 82% 28%, color-mix(in oklch, color-mix(in oklch, #d0c162 88%, transparent) 76%, white) 0 18%, transparent 48%),
+    radial-gradient(ellipse at 52% 84%, color-mix(in oklch, color-mix(in oklch, #fec086 88%, transparent) 52%, color-mix(in oklch, #d0c162 88%, transparent)) 0 22%, transparent 54%),
+    radial-gradient(circle, rgba(255, 255, 255, .18) 0 1px, transparent 1px),
+    linear-gradient(315deg, color-mix(in oklch, color-mix(in oklch, #d0c162 88%, transparent) 82%, black), color-mix(in oklch, color-mix(in oklch, #fec086 88%, transparent) 18%, color-mix(in oklch, #d0c162 88%, transparent)));
+  background-size: 100% 100%, 100% 100%, 100% 100%, 9px 9px, 100% 100%;
+  background-blend-mode: screen, lighten, overlay, soft-light, normal;
+  min-height: 52vh;
+  border-radius: 22px;
+  padding: clamp(20px, 4vw, 54px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.info_section .projects_all .card::before {
+  content: '';
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  pointer-events: none;
+}
+
+.process_number{
+  position: absolute;
+  top: 30px;
+  right: 34px;
+  color: rgba(242,208,70,0.58);
+  font-family: var(--en-lang2);
+  font-size: clamp(4rem,9vw,8rem);
+  line-height: 1;
+}
+
+.info_section .projects_all h4{
+  position: relative;
+  max-width: 11ch;
+  margin-bottom: 18px;
+  font-size: clamp(2rem,4vw,4rem);
+  line-height: 1;
+}
+
+.info_section .projects_all p{
+  position: relative;
+  max-width: 560px;
+  color: rgba(233,238,245,0.76);
+  font-size: 1.04rem;
+}
+
+/* pin_scene */
+
+.pin_scene {
+  height: 100vh;
+  background-color: color-mix(in oklch, #d0c162 88%, transparent);
+  background-image:
+    linear-gradient(315deg, rgba(255,255,255,.55), transparent 34%, rgba(255,255,255,.28) 58%, transparent 76%),
+    conic-gradient(from 315deg at 50% 50%, color-mix(in oklch, #fec086 88%, transparent), color-mix(in oklch, color-mix(in oklch, #fec086 88%, transparent) 35%, white), color-mix(in oklch, #d0c162 88%, transparent), color-mix(in oklch, color-mix(in oklch, #d0c162 88%, transparent) 42%, black), color-mix(in oklch, #fec086 88%, transparent));
+  background-blend-mode: screen, normal;
+  z-index: 2;
+  overflow: hidden;
 }
