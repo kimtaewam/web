@@ -211,7 +211,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
   //페이지에 있는 marquee들 실제로 실행
   marquee();
 
-  //프로젝트 카드가 화면에 들어오면 아래에서 위로 나타나게 만들어줄꺼임
+  //프로젝트 카드가 화면에 들어오면 아래에서 위로 나타난다
   gsap.to('.feature_card', {
     y: 0,
     opacity: 1,
@@ -224,12 +224,12 @@ document.addEventListener("DOMContentLoaded", (event) => {
       //내려갈때 재생, 위로 벗어나면 다시 되감기
       toggleActions: "play reverse play reverse",
     }
-  })
+  });
 
-  //문장을 단어 단위 span으로 쪼갠다.
-  //이렇게 해야 단어마다 시간차 애니메이션을 줄수 있다.
-  function splitwords(selector, wordClass) {
-    //selector에 맞는 텍스트 요소를 모두 찾는다.
+  //문장을 단어 단위 span으로 쪼갠다
+  //이렇게해야 단어마다 시간차 애니메이션을 줄 수 있다
+  function splitWords(selector, wordClass) {
+    //selector에 맞는 텍스트 요소를 모두 찾는다
     document.querySelectorAll(selector).forEach((textEl) => {
       //textEl 요소 안의 텍스트를 가져와 앞뒤 공백을 제거한뒤에 공백 기준으로 나누어 배열로 만드는 코드
       const words = textEl.textContent.trim().split(/\s+/);
@@ -237,23 +237,22 @@ document.addEventListener("DOMContentLoaded", (event) => {
     });
   }
 
-  //카드 제목의 strong 영역을 하나씩 처리함
+  //카드 제목의 strong 영역을 하나씩 처리
   document.querySelectorAll('.feature_card h3 strong').forEach((titEl) => {
     const lines = titEl.querySelectorAll('.title_line');
     lines.forEach((line) => {
       const words = line.textContent.trim().split(/\s+/);
       line.innerHTML = words.map((word) => `<span class="word">${word}</span>`).join(' ')
     });
-  })
+  });
+  //설명 문장도 motion_word 단어 span으로 나눔
+  splitWords('.mtauto p.motion_phrase', 'motion_word')
 
-  //설명 문장도 motion_word 단어 span으로 나눌거임
-  splitwords('.mtauto p.motion_phrase', 'motion_word')
-
-  //카드 큰 제목은 단어가 하나씩 차례로 등장하게 만들꺼임.
+  //카드 큰 제목은 단어가 하나씩 차례로 등장
   gsap.from('.feature_card .word', {
     y: 22,
     opacity: 0,
-    esae: 'power2.out',
+    ease: 'power2.out',
     stagger: 0.08,
     duration: 0.8,
     scrollTrigger: {
@@ -263,13 +262,13 @@ document.addEventListener("DOMContentLoaded", (event) => {
       //내려갈때 재생, 위로 벗어나면 다시 되감기
       toggleActions: "play reverse play reverse",
     }
-  })
+  });
 
-  //카드 설명 문장도 단어 단위로 살짝 늦게 따라오게 만들꺼임.
+  //카드 설명 문장도 단어 단위로 살짝 늦게 따라오게 만든다
   gsap.from('.feature_card .motion_word', {
     y: 18,
     opacity: 0,
-    esae: 'power2.out',
+    ease: 'power2.out',
     stagger: 0.035,
     duration: 0.7,
     scrollTrigger: {
@@ -279,20 +278,20 @@ document.addEventListener("DOMContentLoaded", (event) => {
       //내려갈때 재생, 위로 벗어나면 다시 되감기
       toggleActions: "play reverse play reverse",
     }
-  })
+  });
 
-  //카드 위에 마우스를 올리면 빛이 따라다니는 레이어를 만들꺼임.
+  //카드 위에 마우스를 올리면 빛이 따라다니는 것처럼 보이는 레이어를 만든다
   document.querySelectorAll('.feature_card').forEach((card) => {
     const glass = document.createElement('div');
-    glass.className = 'glass_reflect'
-    card.appendChild(glass)
-    //카드 위에서 마우스가 움직일때마다 빛 위치를 바꿉니다.
+    glass.className = 'glass_reflect';
+    card.appendChild(glass);
+    //카드 위에서 마우스가 움직일때마다 빛 위치를 바꾼다
     card.addEventListener('mousemove', (e) => {
-      //타드의 화면 위치와 크기를 가져온다
-      const rect = card.getBoundingClientRect()
-      //마우스 x좌료 y좌표를 카드 안쪽 기준으로 바꿉니다.
-      const x = e.clientX - rect.left
-      const y = e.clientY - rect.top
+      //카드의 화면 위치와 크기를 가져온다
+      const rect = card.getBoundingClientRect();
+      //마우스 x좌표 y좌표를 카드 안쪽 기준으로 바꾼다
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
       // 마우스 위치를 중심으로 노란 빛이 퍼지는 배경을 만든다.
       glass.style.background = `
       radial-gradient(
@@ -301,83 +300,141 @@ document.addEventListener("DOMContentLoaded", (event) => {
         rgba(196,196,68, 0) 30%
       )
     `;
-    })
+    });
     card.addEventListener('mouseleave', () => {
-      glass.style.background = 'transparent'
+      glass.style.background = 'transparent';
     })
-  })
+  });
 
-  //카드 안쪽 레이어를 마우스 위치에 맞춰 살짝 기울일껍니다.
-  //rotareX rotareY만 바꾸기
+  //카드 안쪽 레이어를 마우스 위치에 맞춰 살짝 기울인다
+  //rotateX rotateY만 바꾸기
   document.querySelectorAll('.tit_card').forEach((card) => {
-    const layer = card.querySelector('.tit_layer')
-    //레이어가 없으면 이카드는 건너뜁니다.
-    if (!layer) return
+    const layer = card.querySelector('.tit_layer');
+    //레이어가 없으면 이카드는 건너띈다
+    if (!layer) return;
 
-    //카드 위에서 마우스를 움직일때 기울기 값을 계산합니다.
+    //카드 위에서 마우스를 움직일때 기울기 값을 계산
     card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect()
-      //카드 안에서 마우스가 가로롤 몇퍼센트 위치인지 계산합니다.
-      const px = (e.clientX - rect.left) / rect.width
-      const py = (e.clientY - rect.top) / rect.height
-      //위아래 위치를 rotateX, Y각도로 바꿉니다.
-      const rx = (px - 0.5) * -15
-      const ry = (py - 0.5) * 22
+      const rect = card.getBoundingClientRect();
+      //카드 안에서 마우스가 가로로 몇퍼센트 위치인지 계산
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      console.log(px, py);
+      //위아래 위치를 rotateX, Y 각도로 바꾼다
+      const rx = (px - 0.5) * 15;
+      const ry = (py - 0.5) * -22;
       //계산한 각도를 안쪽 레이어 transform에 적용
       layer.style.transform = `translateZ(0) rotateX(${rx}deg) rotateY(${ry}deg)`;
 
       card.addEventListener('mouseleave', () => {
         layer.style.transform = `translateZ(0) rotateX(0deg) rotateY(0deg)`;
       })
-    })
-  })
+    });
+  });
 
-  /* info_section */
-
-  const stickyBox = document.querySelector('.sticky_box')
-  const processCards = gsap.utils.toArray('.info_section .projects_all .card')
+  const stickyBox = document.querySelector('.sticky_box');
+  const processCards = gsap.utils.toArray('.info_section .projects_all .card');
 
   processCards.forEach((card, index) => {
-    //카드 순서에 맞는 이미지 경로를 만든다.
-    const imgUrl = `asset/info${index + 1}.png`
+    //카드 순서에 맞는 이미지 경로를 만든다
+    const imgUrl = `asset/info${index + 1}.png`;
 
-    //카드가 화면 중앙에 들어오는 순간 감지합니다.
+    //카드가 화면 중앙에 들어오는 순간 감지
     ScrollTrigger.create({
       trigger: card,
       start: 'top center',
       end: 'bottom center',
       onEnter: () => changeBg(imgUrl),
       onEnterBack: () => changeBg(imgUrl),
-    })
-  })
+    });
+  });
 
-  //sticky 박스의 이미지를 바로 바꾸면 딱딱해서 살짝 줄였다가 사시 키우며 교체하는것.
+  //sticky 박스의 이미지를 바로 바꾸면 딱딱해서 살짝 줄였다가 다시 키우며 교체
   function changeBg(imgUrl) {
-    if (!stickyBox) return
+    if (!stickyBox) return;
 
     gsap.to(stickyBox, {
       opacity: 0.72,
       scale: 0.88,
       duration: 0.2,
-
-      //축소 애니메이션이 끝나면 실행
       onComplete: () => {
-        stickyBox.style.backgroundImage = `url(${imgUrl})`
-
-        // 끝나면 다시 원레대로 사이즈, 불투명도로 돌아간다
+        stickyBox.style.backgroundImage = `url(${imgUrl})`;
         gsap.to(stickyBox, {
           opacity: 1,
           scale: 1,
           duration: 0.45,
-        })
+        });
       }
-    })
+    });
   }
 
-  //처음 화면에 들어오기 전 기본 sticky 이미지를 1번으로 세팅합니다.(처음보여줄 이미지를 설정합니다.)
+  //처음 화면에 들어오기 전 기본 sticky 이미지를 1번으로 세팅
+  changeBg(`asset/info1.png`);
 
-  changeBg(`asset/info1.png`)
+  const pinBg = document.getElementById('pin_bg');
+  const photos = gsap.utils.toArray('.photo');
 
+  //showcase섹션은 화면을 고정한 상태에서 사진들이 차례대로 올라온다
+  const pinTl = gsap.timeline({
+    scrollTrigger: {
+      trigger: '.pin_scene',
+      start: 'top top',
+      //1800px 스크롤 하는 동안 타임라인이 진행된다
+      end: '+=1800',
+      //섹션을 화면에 고정해서 사진이 올라오는 무대를 만든다
+      pin: true,
+      //스크롤 위치와 애니메이션 진행도를 연결
+      scrub: true,
+      // pin이 시작될 때 생길 수 있는 튐을 줄인다.
+      anticipatePin: 1,
+      // 새로고침이나 리사이즈 때 값을 다시 계산한다.
+      invalidateOnRefresh: true,
+      // 내려갈 때만 재생하고, 다시 위에서 진입하면 초기화한다.
+      toggleActions: 'play none none reset',
+    }
+  });
 
+  //배경 이미지를 살짝 흐리고 키워서 뒤로 밀리는 느낌을 만든다
+  pinTl.to(pinBg, {
+    filter: 'blur(12px)',
+    scale: 1.06,
+    duration: 1,
+    ease: 'none',
+  });
 
+  //사진마다 살짝 다른 각도와 giltch 효과를 줘서 디자인 갤러리 처럼 겹쳐 보이게 한다
+  photos.forEach((photo, index) => {
+    //사진이 등장하기 직전에 레이어 순서와 giltch 클래스를 조정
+    pinTl.add(() => {
+      //뒤에 나온 사진이 앞쪽에 쌓이도록 z-index 올림
+      photo.style.zIndex = String(100 + index);
+      photo.classList.add('glitch');
+      //0.4초뒤에 glitch클래스를 제거해 효과를 끝낸다
+      gsap.delayedCall(0.4, () => photo.classList.remove('glitch'));
+    }, index * 0.22);
+
+    //사진을 숨겨진 시작 상태에서 보이는 상태로 이동시킨다
+    pinTl.fromTo(photo, {
+      opacity: 0,
+      y: 1080,
+      scale: 0.4,
+      filter: 'blur(6px)',
+      rotate: (index % 2) ? 4 : -4,
+    }, {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      filter: 'blur(0px)',
+      rotate: (index % 2) ? 5 : -5,
+      duration: 0.85,
+      ease: 'power3.out',//빠르게 올라온 뒤 부드럽게 멈추게 한다
+    }, index * 0.22)
+  });
+
+  //사진 묶음 전체를 마지막에 조금 위로 올려 장면이 마무리되는 느낌을 준다
+  pinTl.to('.float_wrap', {
+    yPercent: -6,
+    duration: 0.8,
+    ease: 'none',
+  }, '>0.1');
 });//end
